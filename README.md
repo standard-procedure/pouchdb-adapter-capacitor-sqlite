@@ -83,7 +83,31 @@ compiled to WebAssembly and saves it to IndexedDB. That needs:
   `jeep-sqlite` was built against (`sql.js@1.11.0` for `jeep-sqlite` 2.8),
   or the WebAssembly file fails to load and the app hangs.
 * `node_modules/sql.js/dist/sql-wasm.wasm` served at `/assets/sql-wasm.wasm`.
-  This repo's `vite.config.js` has a small plugin that copies it.
+  With Vite, copy it into the public folder before the server starts:
+
+  ```js
+  // vite.config.js
+  import { copyFileSync, mkdirSync } from 'node:fs';
+  import { defineConfig } from 'vite';
+
+  function copySqlWasm(publicDir = 'public') {
+    return {
+      name: 'copy-sql-wasm',
+      config() {
+        mkdirSync(`${publicDir}/assets`, { recursive: true });
+        copyFileSync('node_modules/sql.js/dist/sql-wasm.wasm', `${publicDir}/assets/sql-wasm.wasm`);
+      },
+    };
+  }
+
+  export default defineConfig({
+    define: { global: 'globalThis' },
+    plugins: [copySqlWasm()],
+  });
+  ```
+
+  Use your project's public folder (for example `src/public` if Vite's
+  `root` is `src`), and add the copied file to `.gitignore`.
 * a `<jeep-sqlite>` element and `initWebStore()` before opening databases
   (see below).
 
