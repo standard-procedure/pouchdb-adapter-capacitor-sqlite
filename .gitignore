@@ -1,0 +1,30 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Copied from node_modules when tests run (see vite.config.js)
+test/public/assets/sql-wasm.wasm
+
+# Test run output
+test/pouchdb-suite/.generated/
+.vitest/
+coverage/
+
+# Native build output of the device test app
+test/app/ios/App/build/
+test/app/ios/DerivedData/
+test/app/ios/App/App/public/
+test/app/ios/App/App/capacitor.config.json
+test/app/ios/App/App/config.xml
+test/app/android/app/build/
+test/app/android/build/
+test/app/android/.gradle/
+test/app/android/local.properties
+test/app/android/app/src/main/assets/public/
+test/app/android/app/src/main/assets/capacitor.config.json
+test/app/android/app/src/main/assets/capacitor.plugins.json
+test/app/android/capacitor-cordova-android-plugins/
+
+.claude/settings.local.json

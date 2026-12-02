@@ -1,0 +1,13 @@
+# Throwaway CouchDB used by the test suite's remote/replication tests and
+# the benchmark. Port 5985 so it doesn't clash with a development CouchDB
+# on 5984. Credentials match the runner's default COUCH_HOST.
+services:
+  couchdb:
+    image: couchdb:3.5
+    ports:
+      - "5985:5984"
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: harness
+    volumes:
+      - ./test/couchdb/local.ini:/opt/couchdb/etc/local.d/test.ini:ro
